@@ -8,5 +8,6 @@ FROM employees AS e
 WHERE e.hire_date <= '2026-03-31'
   -- Still employed on the as-of date = termination date falls after it.
   AND e.termination_date > '2026-03-31'
+  OR (e.hire_date <= '2026-03-31' AND e.termination_date IS NULL)
 ORDER BY
   e.employee_id;
